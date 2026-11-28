@@ -1,5 +1,7 @@
 # 卫戍协议·规程 盟约流派指南
 
+在线体验：`（部署后填在这里，例如 https://用户名.github.io/weishu-covenant-guide/）`
+
 《明日方舟》自走棋玩法「卫戍协议·规程」赛季的新手向**盟约（羁绊）教学工具**。
 纯前端单页 H5，移动端优先，双击 `index.html` 就能打开，不需要服务器、不需要构建。
 
@@ -15,6 +17,7 @@
 - 想换端口/手机预览：任意静态服务器指向本目录即可（例如 `python -m http.server`）。
 - QQ / 微信内置浏览器、iOS Safari、Chrome 均可直接打开。
 - 全站无外链图片，只有文字数据，离线可用。
+- **发布到网上**：见 [docs/发布指南.md](docs/发布指南.md)（GitHub Pages / Netlify Drop / 局域网预览）。
 
 ## 信息架构（v5）
 
@@ -41,17 +44,34 @@
 
 ```
 index.html              页面骨架（含搜索 / 干员详情 / 关于 三个弹层）
+favicon.svg             站点图标
+og-image.png            社交分享图（1200×630）
 src/style.css           样式（深色军事科幻风，默认 375px 视图）
 src/data.js             自动生成：全部数据 + 派生字段（约 450KB）
 src/main.js             交互逻辑（原生 JS，classic script，file:// 可用）
 data/raw_wikitext.txt   PRTS 原始 wikitext 快照
 data/parsed.json        解析后的结构化 JSON
+docs/发布指南.md         三种上线方式 + 发布前检查清单
+docs/作品说明.md         一页纸作品说明（简历/作品集附件）
 tools/fetch_raw.py      抓取原始 wikitext
 tools/build_data.py     wikitext → parsed.json
 tools/build_site_data.py parsed.json → src/data.js（含派生字段）
+tools/make_og.py        生成社交分享图
+tools/pack_site.py      打一份只含站点文件的 zip（拖拽上传用）
 tools/smoke.js          无浏览器冒烟测试（最小 DOM 桩跑渲染）
 screenshots/            页面截图
+weishu-guide-site.zip   可直接拖进 Netlify Drop 的站点包（git 忽略）
 ```
+
+## 发布
+
+三种方式、各自代价和步骤写在 **[docs/发布指南.md](docs/发布指南.md)**，简单说：
+
+- **GitHub Pages**（推荐）：仓库已 `git init` 并完成首次 commit，只差一个远程仓库 + `git push` + 在 Settings → Pages 选 `main / root`；
+- **Netlify Drop**：把 `weishu-guide-site.zip` 拖进 <https://app.netlify.com/drop>；
+- **局域网预览**：`python -m http.server 8080`。
+
+站点全部使用相对路径，部署在子目录（`用户名.github.io/仓库名/`）不需要改任何代码。
 
 ## 数据来源与处理
 
