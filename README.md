@@ -3,6 +3,8 @@
 在线体验：**https://cresant-kua.github.io/weishu-covenant-guide/**
 （仓库：https://github.com/Cresant-kua/weishu-covenant-guide）
 
+<img src="qrcode.png" width="150" alt="扫码在手机上打开" align="right" />
+
 《明日方舟》自走棋玩法「卫戍协议·规程」赛季的新手向**盟约（羁绊）教学工具**。
 纯前端单页 H5，移动端优先，双击 `index.html` 就能打开，不需要服务器、不需要构建。
 
