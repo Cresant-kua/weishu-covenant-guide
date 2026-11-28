@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1416" />
+<title>卫戍协议·规程 盟约流派指南</title>
+<meta name="description" content="《明日方舟》卫戍协议·规程赛季新手向盟约（羁绊）教学工具：先选阵营，再学回合节奏，最后查站位与细节。覆盖 143 干员 / 26 盟约 / 70 装备 / 61 策略。" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="og-image.png" />
+<link rel="stylesheet" href="src/style.css" />
+
+<!-- 社交分享卡片（og:image 建议在部署后改成完整绝对地址，部分平台的抓取器不解析相对路径） -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="卫戍协议·规程 盟约流派指南" />
+<meta property="og:description" content="别背阵容，先搞懂第几回合该叠到什么程度：10 张阵营流派卡 + 回合节奏表 + 摆放要点，覆盖 143 干员 / 26 盟约。" />
+<meta property="og:image" content="og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="卫戍协议·规程 盟约流派指南" />
+<meta name="twitter:description" content="别背阵容，先搞懂第几回合该叠到什么程度。" />
+<meta name="twitter:image" content="og-image.png" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar" id="topbar">
+      <button class="icon-btn" id="backBtn" aria-label="返回" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="topbar-title">
+        <span class="brand-dot"></span>
+        <span id="topTitle">盟约流派指南</span>
+      </div>
+      <button class="icon-btn" id="searchBtn" aria-label="搜索干员">
+        <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <main id="app" class="view"></main>
+
+    <nav class="tabbar" id="tabbar">
+      <button class="tab" data-tab="core">
+        <span class="tab-ico">◈</span><span>阵营</span>
+      </button>
+      <button class="tab" data-tab="extra">
+        <span class="tab-ico">✦</span><span>特质</span>
+      </button>
+      <button class="tab" data-tab="operators">
+        <span class="tab-ico">◍</span><span>干员</span>
+      </button>
+      <button class="tab" data-tab="library">
+        <span class="tab-ico">▤</span><span>装备·策略</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 全局搜索 -->
+  <div class="sheet-mask" id="searchMask" hidden>
+    <div class="sheet search-sheet">
+      <div class="sheet-head">
+        <input id="searchInput" class="search-input" type="search" placeholder="搜干员 / 盟约 / 装备 / 策略" autocomplete="off" />
+        <button class="text-btn" id="searchClose">关闭</button>
+      </div>
+      <div class="search-hints" id="searchHints"></div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- 干员详情 -->
+  <div class="sheet-mask" id="opMask" hidden>
+    <div class="sheet op-sheet" id="opSheet"></div>
+  </div>
+
+  <!-- 关于 / 迭代史 -->
+  <div class="sheet-mask" id="aboutMask" hidden>
+    <div class="sheet">
+      <div class="sheet-top">
+        <h2>关于这个工具</h2>
+        <button class="close-x" data-close="about" aria-label="关闭">×</button>
+      </div>
+      <p class="about-lead">
+        一个帮自走棋新手<strong>选对流派、站对位置、踩准回合节奏</strong>的移动端速查工具。
+        它不教「抄哪套阵容」，而是回答「第几回合前，要把哪条盟约叠到什么程度」。
+      </p>
+
+      <div class="section-head"><h2>为什么是这个形状</h2></div>
+      <div class="version-table">
+        <div class="v-row"><span class="v-tag">v1</span><span class="v-body">三页签速查：盟约速查 + 速叠榜 + 阵容模拟器</span><span class="v-why">信息全，但没有引导，实测「进去找不到方向」</span></div>
+        <div class="v-row"><span class="v-tag">v2</span><span class="v-body">单线流程：选干员 → 看它的发展路径</span><span class="v-why">前提是新手先认识干员，而认识干员正是要解决的问题</span></div>
+        <div class="v-row"><span class="v-tag">v3</span><span class="v-body">加入装备体系（关联装备、转职提示）</span><span class="v-why">装备是叠层变量，缺了会误导构筑；但仍无阵营/特质视角</span></div>
+        <div class="v-row"><span class="v-tag">v4</span><span class="v-body">重构为「流派卡」：先选阵营，再学节奏</span><span class="v-why">从「查数据」升级为「教节奏」，对准真正的痛点</span></div>
+        <div class="v-row v-now"><span class="v-tag">v5</span><span class="v-body">本版：10 张阵营卡 × 7 个字段 + 16 张特质卡 + 全局检索</span><span class="v-why">按新手学习顺序组织：先选阵营 → 再学节奏 → 最后查细节</span></div>
+      </div>
+
+      <div class="section-head"><h2>数据怎么来的</h2></div>
+      <ul class="about-list">
+        <li>原始数据取自 PRTS.wiki 的《卫戍协议·规程》页面（客户端公开数据整理），<strong>不是手抄</strong>：143 名干员、26 条盟约、70 件装备、61 条策略。</li>
+        <li>叠层方式、每回合/每场叠层上限、位置条件，全部由<strong>特质原文规则解析</strong>得出（正则提取「每回合至多叠加 N 层」「身前一格」「周围八格」这类表述），不写死任何数值。</li>
+        <li>「搭配小盟约」按成员同现次数统计；「输出终端」取本盟约 Ⅴ~Ⅵ 阶成员；「关联装备」按盟约效果的属性轴做关键词匹配。</li>
+        <li>节奏表的<strong>阶段目标</strong>是教学向估算（按激活门槛、层数阈值与 14~15 回合对局长度推导），页面明确标注「估算」，不伪装成逐回合模拟。</li>
+      </ul>
+
+      <div class="section-head"><h2>已知局限</h2></div>
+      <ul class="about-list">
+        <li>节奏表未做逐回合战力模拟，需要用真实对局数据校准达标线。</li>
+        <li>装备只做流派关联推荐，未做「装备 × 干员」最优匹配。</li>
+        <li>数据为固定快照，赛季更替后需要重新跑一次解析脚本。</li>
+      </ul>
+      <p class="about-foot">
+        数据来源：<a id="aboutSrc" href="#" target="_blank" rel="noopener">PRTS.wiki</a><br />
+        这是个人非官方工具，仅供学习交流，不提供任何游戏内功能；《明日方舟》及相关名称、数值版权归鹰角网络所有，
+        页面内容基于玩家社区公开整理的资料，如有出入以游戏内为准。
+      </p>
+    </div>
+  </div>
+
+  <script src="src/data.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
