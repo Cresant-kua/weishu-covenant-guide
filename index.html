@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="sea">
+<html lang="zh-CN" data-theme="sand">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#0b1416" />
-<!-- 主题引导：支持 ?theme=sea|navy|sand|graphite|moss（用于配色预览，不影响默认观感） -->
+<meta name="theme-color" content="#f4f1e8" />
+<!-- 主题引导：默认 sand（暖白沙盘）；?theme=sea|navy|graphite|sand|moss|sky 可切换 -->
 <script>
   (function () {
     try {
@@ -15,7 +15,7 @@
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) {
           var map = { sand: "#f4f1e8", moss: "#eceee1", sky: "#eef2f7", navy: "#060b13", graphite: "#111113", sea: "#0b1416" };
-          meta.setAttribute("content", map[t] || "#0b1416");
+          meta.setAttribute("content", map[t] || "#f4f1e8");
         }
       }
     } catch (e) {}

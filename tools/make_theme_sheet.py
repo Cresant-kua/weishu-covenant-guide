@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """把 6 套配色的截图拼成一张对比图，方便一眼挑选。
 
 前置：先按 themes 生成 screenshots/themes/{theme}-{home|card}.png
@@ -18,10 +18,10 @@ FONT_BOLD = r"C:\Windows\Fonts\msyhbd.ttc"
 FONT_REG = r"C:\Windows\Fonts\msyh.ttc"
 
 THEMES = [
-    ("sea", "深青 · S.W.E.E.P.", "默认，游戏内界面感", "#0a1214", "#4aebb5"),
+    ("sea", "深青 · S.W.E.E.P.", "游戏内界面感", "#0a1214", "#4aebb5"),
     ("navy", "深蓝 · 战术终端", "冷色，对比最高", "#060b13", "#5ac8fa"),
     ("graphite", "石墨 · 琥珀", "中性暗底，重点色最跳", "#111113", "#ffb347"),
-    ("sand", "暖白 · 沙盘", "浅色，久看最不累", "#f4f1e8", "#0f766e"),
+    ("sand", "暖白 · 沙盘", "默认：久看最不累", "#f4f1e8", "#0f766e"),
     ("moss", "墨绿 · 羊皮纸", "浅色，军务文书感", "#eceee1", "#4d6b2f"),
     ("sky", "冷白 · 简报", "浅色，最干净利落", "#eef2f7", "#0369a1"),
 ]
@@ -95,3 +95,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
@@ -131,7 +131,7 @@
   <div class="grid" id="grid"></div>
 
   <footer>
-    默认配色是「深青 · S.W.E.E.P.」。选定后把下方主题名告诉我，我会把它设为默认并把其余主题保留为可选。
+    当前默认配色是「暖白 · 沙盘」，其余 5 套仍可用 <code>?theme=</code> 随时切换（对比用，不影响默认观感）。
     <br />技术实现：CSS 变量 <code>--accent / --bg / --panel / --text …</code>，切换只改 <code>html[data-theme]</code>。
   </footer>
 </div>
@@ -153,7 +153,7 @@
     el.innerHTML =
       '<div class="card-top">' +
         '<div class="row"><span class="name">' + t.name + "</span>" +
-        (t.key === "sea" ? '<span class="tag">当前默认</span>' : "") + "</div>" +
+        (t.key === "sand" ? '<span class="tag">当前默认</span>' : "") + "</div>" +
         '<div class="desc">' + t.desc + "</div>" +
         '<div class="sw">' +
           '<i style="background:' + t.bg + '"></i>' +
@@ -176,3 +176,4 @@
 </script>
 </body>
 </html>
+

@@ -1,4 +1,4 @@
-# 卫戍协议·规程 盟约流派指南
+﻿# 卫戍协议·规程 盟约流派指南
 
 在线体验：**https://cresant-kua.github.io/weishu-covenant-guide/**
 （仓库：https://github.com/Cresant-kua/weishu-covenant-guide）
@@ -32,7 +32,7 @@
 | 装备 · 策略 | 70 件装备（按等阶分组）、61 条开局策略 |
 | 全局搜索 | 顶栏放大镜：干员 / 盟约 / 装备混搜 |
 | 关于 | 首页底部「关于这个工具」：四版迭代表、数据口径、已知局限 |
-| 配色方案 | 6 套主题，`?theme=sea\|navy\|graphite\|sand\|moss\|sky` 切换；对比页 [themes.html](themes.html)，说明见 [docs/配色方案.md](docs/配色方案.md) |
+| 配色方案 | 默认 **暖白 · 沙盘**（`sand`）；另有 5 套主题可用 `?theme=sea\|navy\|graphite\|moss\|sky` 切换，对比页 [themes.html](themes.html)，说明见 [docs/配色方案.md](docs/配色方案.md) |
 
 每张阵营卡包含 7 个字段：
 
@@ -134,3 +134,4 @@ $env:ELECTRON_RUN_AS_NODE=1
 - 节奏表未做逐回合战力模拟，达标线需要真实对局数据校准；
 - 装备只做流派关联推荐，未做「装备 × 干员」最优匹配；
 - 数据为固定快照，赛季更替后需重跑解析脚本。
+

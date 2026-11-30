@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """生成指向线上站点的二维码（放进简历/作品集 PDF 时很有用）。
 
 依赖：pip install segno
@@ -27,7 +27,7 @@ def main():
         raise SystemExit("缺少 segno：pip install segno")
 
     qr = segno.make(url, error="h")
-    qr.save(out, scale=14, border=3, dark="#0a1214", light="#4aebb5", kind="png")
+    qr.save(out, scale=14, border=3, dark="#1d2b28", light="#f4f1e8", kind="png")
     qr.save(out_print, scale=14, border=3, dark="black", light="white", kind="png")
 
     try:
@@ -47,3 +47,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
