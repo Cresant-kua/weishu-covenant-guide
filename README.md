@@ -32,6 +32,7 @@
 | 装备 · 策略 | 70 件装备（按等阶分组）、61 条开局策略 |
 | 全局搜索 | 顶栏放大镜：干员 / 盟约 / 装备混搜 |
 | 关于 | 首页底部「关于这个工具」：四版迭代表、数据口径、已知局限 |
+| 配色方案 | 6 套主题，`?theme=sea\|navy\|graphite\|sand\|moss\|sky` 切换；对比页 [themes.html](themes.html)，说明见 [docs/配色方案.md](docs/配色方案.md) |
 
 每张阵营卡包含 7 个字段：
 
@@ -60,9 +61,13 @@ tools/fetch_raw.py      抓取原始 wikitext
 tools/build_data.py     wikitext → parsed.json
 tools/build_site_data.py parsed.json → src/data.js（含派生字段）
 tools/make_og.py        生成社交分享图
+tools/make_qr.py        生成线上二维码（屏幕版 + 打印版，含 OpenCV 回读校验）
+tools/make_theme_sheet.py 把 6 套配色截图拼成一张对比图
 tools/pack_site.py      打一份只含站点文件的 zip（拖拽上传用）
 tools/smoke.js          无浏览器冒烟测试（最小 DOM 桩跑渲染）
+themes.html             配色方案对比页（不参与主流程，可直接访问）
 screenshots/            页面截图
+screenshots/themes/     6 套配色 × 首页/阵营卡 截图 + 对比大图
 weishu-guide-site.zip   可直接拖进 Netlify Drop 的站点包（git 忽略）
 ```
 

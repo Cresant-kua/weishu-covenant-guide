@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#121214" />
+<title>配色方案对比 · 盟约流派指南</title>
+<style>
+  :root {
+    --bg: #121214;
+    --panel: #1a1a1e;
+    --line: #2c2c33;
+    --text: #eceae6;
+    --text-2: #b7b3ac;
+    --muted: #86817a;
+    --accent: #f0b429;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 22px 16px 60px; }
+  h1 { font-size: 22px; margin: 0 0 8px; letter-spacing: 0.01em; }
+  .lead { color: var(--text-2); font-size: 13.5px; margin: 0 0 6px; }
+  .tip {
+    margin: 14px 0 22px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--text-2);
+    font-size: 12.5px;
+  }
+  .tip b { color: var(--accent); }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .card-top { padding: 14px 14px 12px; }
+  .row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .name { font-size: 17px; font-weight: 800; }
+  .tag {
+    font-size: 11px;
+    color: #121214;
+    background: var(--accent);
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .desc { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+
+  .sw { display: flex; gap: 6px; margin-top: 10px; }
+  .sw i {
+    display: block;
+    width: 34px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .sw span { font-size: 11px; color: var(--muted); align-self: center; margin-left: 2px; }
+
+  .shot { display: block; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  .actions { display: flex; gap: 8px; padding: 12px 14px 14px; flex-wrap: wrap; }
+  .btn {
+    flex: 1;
+    min-width: 128px;
+    text-align: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    background: #232329;
+  }
+  .btn.primary { border-color: var(--accent); color: #121214; background: var(--accent); font-weight: 700; }
+  footer { margin-top: 30px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>配色方案 · 6 选 1</h1>
+  <p class="lead">同一个页面、同一套排版，只换颜色变量。挑一个你觉得「看着不累、又不寡淡」的就行。</p>
+  <div class="tip">
+    点 <b>看首页</b> / <b>看阵营卡</b> 会在真机上打开对应配色的完整页面（URL 带 <code>?theme=</code>）。
+    看完点左上角返回即可回到本页。正式入口仍是 <a href="./" style="color:var(--accent)">index.html</a>。
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    默认配色是「深青 · S.W.E.E.P.」。选定后把下方主题名告诉我，我会把它设为默认并把其余主题保留为可选。
+    <br />技术实现：CSS 变量 <code>--accent / --bg / --panel / --text …</code>，切换只改 <code>html[data-theme]</code>。
+  </footer>
+</div>
+
+<script>
+  var THEMES = [
+    { key: "sea", name: "深青 · S.W.E.E.P.", desc: "默认。接近游戏内 S.W.E.E.P. 界面，荧光青绿最醒目", bg: "#0a1214", panel: "#11211f", accent: "#4aebb5", text: "#e8f6f3" },
+    { key: "navy", name: "深蓝 · 战术终端", desc: "冷蓝底 + 冰蓝重点，暗色里对比最利落", bg: "#060b13", panel: "#0e1727", accent: "#5ac8fa", text: "#e7f1fb" },
+    { key: "graphite", name: "石墨 · 琥珀", desc: "近黑中性底，琥珀色重点最跳，像作战室白板", bg: "#111113", panel: "#1c1c20", accent: "#ffb347", text: "#f5f0e8" },
+    { key: "sand", name: "暖白 · 沙盘", desc: "米白纸感 + 深青重点，久看最舒服、截图最好看", bg: "#f4f1e8", panel: "#ffffff", accent: "#0f766e", text: "#1d2b28" },
+    { key: "moss", name: "墨绿 · 羊皮纸", desc: "浅橄榄绿 + 墨绿重点，军务文书的气质", bg: "#eceee1", panel: "#fdfdf5", accent: "#4d6b2f", text: "#22281b" },
+    { key: "sky", name: "冷白 · 简报", desc: "冷白底 + 蓝重点，最干净、最像正式产品文档", bg: "#eef2f7", panel: "#ffffff", accent: "#0369a1", text: "#15202c" }
+  ];
+
+  var grid = document.getElementById("grid");
+  THEMES.forEach(function (t) {
+    var el = document.createElement("div");
+    el.className = "card";
+    el.innerHTML =
+      '<div class="card-top">' +
+        '<div class="row"><span class="name">' + t.name + "</span>" +
+        (t.key === "sea" ? '<span class="tag">当前默认</span>' : "") + "</div>" +
+        '<div class="desc">' + t.desc + "</div>" +
+        '<div class="sw">' +
+          '<i style="background:' + t.bg + '"></i>' +
+          '<i style="background:' + t.panel + '"></i>' +
+          '<i style="background:' + t.accent + '"></i>' +
+          '<i style="background:' + t.text + '"></i>' +
+          '<span>' + t.bg + " · " + t.accent + "</span>" +
+        "</div>" +
+      "</div>" +
+      '<a class="shot" href="index.html?theme=' + t.key + '">' +
+        '<img loading="lazy" src="screenshots/themes/' + t.key + '-home.png" alt="' + t.name + ' 首页预览" />' +
+      "</a>" +
+      '<div class="actions">' +
+        '<a class="btn primary" href="index.html?theme=' + t.key + '">看首页</a>' +
+        '<a class="btn" href="index.html?theme=' + t.key + '#/card/core_yan">看阵营卡</a>' +
+      "</div>";
+    grid.appendChild(el);
+  });
+</script>
+</body>
+</html>

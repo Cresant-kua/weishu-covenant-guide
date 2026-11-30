@@ -1,9 +1,26 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="sea">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1416" />
+<!-- 主题引导：支持 ?theme=sea|navy|sand|graphite|moss（用于配色预览，不影响默认观感） -->
+<script>
+  (function () {
+    try {
+      var m = location.search.match(/[?&]theme=([a-z]+)/);
+      var t = m && m[1];
+      if (t && /^(sea|navy|sand|graphite|moss|sky)$/.test(t)) {
+        document.documentElement.setAttribute("data-theme", t);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          var map = { sand: "#f4f1e8", moss: "#eceee1", sky: "#eef2f7", navy: "#060b13", graphite: "#111113", sea: "#0b1416" };
+          meta.setAttribute("content", map[t] || "#0b1416");
+        }
+      }
+    } catch (e) {}
+  })();
+</script>
 <title>卫戍协议·规程 盟约流派指南</title>
 <meta name="description" content="《明日方舟》卫戍协议·规程赛季新手向盟约（羁绊）教学工具：先选阵营，再学回合节奏，最后查站位与细节。覆盖 143 干员 / 26 盟约 / 70 装备 / 61 策略。" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />

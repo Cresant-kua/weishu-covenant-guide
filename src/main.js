@@ -171,7 +171,9 @@
       '<span class="chip">' + (hasMembers ? "成员 " + c.members.length : "无专属成员") + "</span>" +
       (c.cores.length ? '<span class="chip">叠层核心 ' + c.cores.length + "</span>" : "") +
       (isCore ? '<span class="chip">质变 ' + (c.evolveCount || 6) + " 名不同</span>" : "") +
-      "</div></div>";
+      "</div>" +
+      '<span class="hero-mark" aria-hidden="true">' + esc(c.name.slice(0, 1)) + "</span>" +
+      "</div>";
 
     // —— 1 效果
     html += panel("盟约效果与激活条件", '<div class="effect">' + fmtEffect(c.effect) + "</div>");
